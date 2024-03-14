@@ -1,3 +1,5 @@
+当需要配合jenkins使用时，需要在docker中运行自动化测试，很多小伙伴不会编写dockerfile，所以提供写好的dockerfile，已经配置好jdk1.8,python3.9,allure2.27
+~~~python
 FROM python:3.9
 RUN pip3 install --upgrade opensourcetest -i https://pypi.tuna.tsinghua.edu.cn/simple
 RUN apt-get update
@@ -7,3 +9,4 @@ ENV PATH=$PATH:$JAVA_HOME/bin:$JRE_HOME/bin
 RUN wget https://repo.maven.apache.org/maven2/io/qameta/allure/allure-commandline/2.27.0/allure-commandline-2.27.0.zip && unzip allure-commandline-2.27.0.zip
 ENV PATH=$PATH:/allure-2.27.0/bin
 CMD ["python","--version"]
+~~~
